@@ -17,6 +17,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.LocalShipping
 import androidx.compose.material.icons.filled.Payments
@@ -56,7 +57,8 @@ import java.util.Locale
 @Composable
 fun PembelianScreen(
     viewModel: PembelianViewModel,
-    onPembelianClick: (Pembelian) -> Unit
+    onPembelianClick: (Pembelian) -> Unit,
+    onNavigateBackToMenu: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
@@ -68,7 +70,8 @@ fun PembelianScreen(
         isLoading = uiState.isLoading,
         errorMessage = uiState.errorMessage,
         pembelianList = uiState.data,
-        onPembelianClick = onPembelianClick
+        onPembelianClick = onPembelianClick,
+        onNavigateBackToMenu = onNavigateBackToMenu
     )
 }
 
@@ -77,7 +80,8 @@ fun PembelianContent(
     isLoading: Boolean,
     errorMessage: String?,
     pembelianList: List<Pembelian>,
-    onPembelianClick: (Pembelian) -> Unit
+    onPembelianClick: (Pembelian) -> Unit,
+    onNavigateBackToMenu: () -> Unit = {}
 ) {
     var searchQuery by remember { mutableStateOf("") }
     var selectedStatus by remember { mutableStateOf("SEMUA") }
@@ -147,11 +151,22 @@ fun PembelianContent(
                 ) {
                     item {
                         Spacer(modifier = Modifier.height(8.dp))
-                        Text(
-                            text = "Transaksi Pembelian",
-                            style = MaterialTheme.typography.headlineMedium,
-                            fontWeight = FontWeight.Bold
-                        )
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            IconButton(onClick = onNavigateBackToMenu) {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                    contentDescription = "Kembali ke Menu"
+                                )
+                            }
+                            Text(
+                                text = "Transaksi Pembelian",
+                                style = MaterialTheme.typography.headlineMedium,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
                     }
 
                     // KARTU RINGKASAN PEMBELIAN
@@ -533,7 +548,8 @@ private fun PembelianScreenPreview() {
             isLoading = false,
             errorMessage = null,
             pembelianList = dummyList,
-            onPembelianClick = {}
+            onPembelianClick = {},
+            onNavigateBackToMenu = {}
         )
     }
 }

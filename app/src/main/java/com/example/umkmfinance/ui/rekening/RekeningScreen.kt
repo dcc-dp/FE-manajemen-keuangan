@@ -15,6 +15,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.AccountBalance
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Search
@@ -49,7 +50,8 @@ import java.util.Locale
 fun RekeningScreen(
     viewModel: RekeningViewModel,
     usahaId: Long = 1L,
-    onRekeningClick: (Rekening) -> Unit = {}
+    onRekeningClick: (Rekening) -> Unit = {},
+    onNavigateBackToMenu: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
@@ -62,7 +64,8 @@ fun RekeningScreen(
         errorMessage = uiState.errorMessage,
         usahaId = usahaId,
         rekeningList = uiState.data,
-        onRekeningClick = onRekeningClick
+        onRekeningClick = onRekeningClick,
+        onNavigateBackToMenu = onNavigateBackToMenu
     )
 }
 
@@ -72,7 +75,8 @@ fun RekeningContent(
     errorMessage: String?,
     usahaId: Long = 1L,
     rekeningList: List<Rekening>,
-    onRekeningClick: (Rekening) -> Unit = {}
+    onRekeningClick: (Rekening) -> Unit = {},
+    onNavigateBackToMenu: () -> Unit = {}
 ) {
     var searchQuery by remember { mutableStateOf("") }
 
@@ -125,11 +129,22 @@ fun RekeningContent(
                 ) {
                     item {
                         Spacer(modifier = Modifier.height(8.dp))
-                        Text(
-                            text = "Rekening",
-                            style = MaterialTheme.typography.headlineMedium,
-                            fontWeight = FontWeight.Bold
-                        )
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            IconButton(onClick = onNavigateBackToMenu) {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                    contentDescription = "Kembali ke Menu"
+                                )
+                            }
+                            Text(
+                                text = "Rekening",
+                                style = MaterialTheme.typography.headlineMedium,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
                     }
 
                     // KARTU RINGKASAN TOTAL SALDO
@@ -355,7 +370,8 @@ private fun RekeningScreenPreview() {
             isLoading = false,
             errorMessage = null,
             usahaId = 1L,
-            rekeningList = dummyList
+            rekeningList = dummyList,
+            onNavigateBackToMenu = {}
         )
     }
 }

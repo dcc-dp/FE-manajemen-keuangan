@@ -10,8 +10,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -32,7 +36,8 @@ import java.util.Locale
 @Composable
 fun HutangScreen(
     viewModel: HutangViewModel,
-    onHutangClick: (Hutang) -> Unit
+    onHutangClick: (Hutang) -> Unit,
+    onNavigateBackToMenu: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
@@ -44,7 +49,8 @@ fun HutangScreen(
         isLoading = uiState.isLoading,
         errorMessage = uiState.errorMessage,
         hutangList = uiState.data,
-        onHutangClick = onHutangClick
+        onHutangClick = onHutangClick,
+        onNavigateBackToMenu = onNavigateBackToMenu
     )
 }
 
@@ -53,7 +59,8 @@ fun HutangContent(
     isLoading: Boolean,
     errorMessage: String?,
     hutangList: List<Hutang>,
-    onHutangClick: (Hutang) -> Unit
+    onHutangClick: (Hutang) -> Unit,
+    onNavigateBackToMenu: () -> Unit = {}
 ) {
     Surface(
         modifier = Modifier.fillMaxSize(),
@@ -86,16 +93,29 @@ fun HutangContent(
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     item {
-                        Text(
-                            text = "Hutang Usaha",
-                            style = MaterialTheme.typography.headlineMedium,
-                            fontWeight = FontWeight.Bold
-                        )
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            IconButton(onClick = onNavigateBackToMenu) {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                    contentDescription = "Kembali ke Menu"
+                                )
+                            }
+                            Column {
+                                Text(
+                                    text = "Hutang Usaha",
+                                    style = MaterialTheme.typography.headlineMedium,
+                                    fontWeight = FontWeight.Bold
+                                )
 
-                        Text(
-                            text = "${hutangList.size} catatan kewajiban supplier",
-                            style = MaterialTheme.typography.bodyMedium
-                        )
+                                Text(
+                                    text = "${hutangList.size} catatan kewajiban supplier",
+                                    style = MaterialTheme.typography.bodyMedium
+                                )
+                            }
+                        }
                     }
 
                     if (hutangList.isEmpty()) {
@@ -228,7 +248,8 @@ private fun HutangScreenPreview() {
             isLoading = false,
             errorMessage = null,
             hutangList = dummy,
-            onHutangClick = {}
+            onHutangClick = {},
+            onNavigateBackToMenu = {}
         )
     }
 }
@@ -244,7 +265,8 @@ private fun HutangScreenEmptyPreview() {
             isLoading = false,
             errorMessage = null,
             hutangList = emptyList(),
-            onHutangClick = {}
+            onHutangClick = {},
+            onNavigateBackToMenu = {}
         )
     }
 }

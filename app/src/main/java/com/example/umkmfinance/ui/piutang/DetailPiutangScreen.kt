@@ -7,8 +7,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -29,7 +33,8 @@ import java.util.Locale
 @Composable
 fun DetailPiutangScreen(
     piutangId: Long,
-    viewModel: PiutangViewModel
+    viewModel: PiutangViewModel,
+    onNavigateBack: () -> Unit = {}
 ) {
     val uiState by viewModel.detailUiState.collectAsState()
 
@@ -40,7 +45,8 @@ fun DetailPiutangScreen(
     DetailPiutangContent(
         isLoading = uiState.isLoading,
         errorMessage = uiState.errorMessage,
-        piutang = uiState.data
+        piutang = uiState.data,
+        onNavigateBack = onNavigateBack
     )
 }
 
@@ -48,7 +54,8 @@ fun DetailPiutangScreen(
 fun DetailPiutangContent(
     isLoading: Boolean,
     errorMessage: String?,
-    piutang: Piutang?
+    piutang: Piutang?,
+    onNavigateBack: () -> Unit = {}
 ) {
     Surface(
         modifier = Modifier.fillMaxSize(),
@@ -80,11 +87,22 @@ fun DetailPiutangContent(
                         .padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
-                    Text(
-                        text = "Detail Piutang",
-                        style = MaterialTheme.typography.headlineMedium,
-                        fontWeight = FontWeight.Bold
-                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        IconButton(onClick = onNavigateBack) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = "Kembali ke Piutang"
+                            )
+                        }
+                        Text(
+                            text = "Detail Piutang",
+                            style = MaterialTheme.typography.headlineMedium,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
 
                     Card(
                         modifier = Modifier.fillMaxWidth()
@@ -193,7 +211,8 @@ private fun DetailPiutangPreview() {
         DetailPiutangContent(
             isLoading = false,
             errorMessage = null,
-            piutang = dummy
+            piutang = dummy,
+            onNavigateBack = {}
         )
     }
 }

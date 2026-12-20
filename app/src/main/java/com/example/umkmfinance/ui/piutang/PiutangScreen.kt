@@ -10,8 +10,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -32,7 +36,8 @@ import java.util.Locale
 @Composable
 fun PiutangScreen(
     viewModel: PiutangViewModel,
-    onPiutangClick: (Piutang) -> Unit
+    onPiutangClick: (Piutang) -> Unit,
+    onNavigateBackToMenu: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
@@ -44,7 +49,8 @@ fun PiutangScreen(
         isLoading = uiState.isLoading,
         errorMessage = uiState.errorMessage,
         piutangList = uiState.data,
-        onPiutangClick = onPiutangClick
+        onPiutangClick = onPiutangClick,
+        onNavigateBackToMenu = onNavigateBackToMenu
     )
 }
 
@@ -53,7 +59,8 @@ fun PiutangContent(
     isLoading: Boolean,
     errorMessage: String?,
     piutangList: List<Piutang>,
-    onPiutangClick: (Piutang) -> Unit
+    onPiutangClick: (Piutang) -> Unit,
+    onNavigateBackToMenu: () -> Unit = {}
 ) {
     Surface(
         modifier = Modifier.fillMaxSize(),
@@ -86,16 +93,29 @@ fun PiutangContent(
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     item {
-                        Text(
-                            text = "Piutang Usaha",
-                            style = MaterialTheme.typography.headlineMedium,
-                            fontWeight = FontWeight.Bold
-                        )
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            IconButton(onClick = onNavigateBackToMenu) {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                    contentDescription = "Kembali ke Menu"
+                                )
+                            }
+                            Column {
+                                Text(
+                                    text = "Piutang Usaha",
+                                    style = MaterialTheme.typography.headlineMedium,
+                                    fontWeight = FontWeight.Bold
+                                )
 
-                        Text(
-                            text = "${piutangList.size} catatan tagihan pelanggan",
-                            style = MaterialTheme.typography.bodyMedium
-                        )
+                                Text(
+                                    text = "${piutangList.size} catatan tagihan pelanggan",
+                                    style = MaterialTheme.typography.bodyMedium
+                                )
+                            }
+                        }
                     }
 
                     if (piutangList.isEmpty()) {
@@ -228,7 +248,8 @@ private fun PiutangScreenPreview() {
             isLoading = false,
             errorMessage = null,
             piutangList = dummy,
-            onPiutangClick = {}
+            onPiutangClick = {},
+            onNavigateBackToMenu = {}
         )
     }
 }
@@ -244,7 +265,8 @@ private fun PiutangScreenEmptyPreview() {
             isLoading = false,
             errorMessage = null,
             piutangList = emptyList(),
-            onPiutangClick = {}
+            onPiutangClick = {},
+            onNavigateBackToMenu = {}
         )
     }
 }

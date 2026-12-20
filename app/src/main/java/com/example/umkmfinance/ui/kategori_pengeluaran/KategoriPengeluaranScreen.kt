@@ -14,6 +14,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Category
 import androidx.compose.material.icons.filled.Clear
@@ -48,7 +49,8 @@ fun KategoriPengeluaranScreen(
     usahaId: Long = 1L,
     kategoriList: List<KategoriPengeluaran> = defaultKategoriPengeluaran(usahaId),
     onKategoriClick: (KategoriPengeluaran) -> Unit = {},
-    onSimpanKategori: (nama: String) -> Unit = {}
+    onSimpanKategori: (nama: String) -> Unit = {},
+    onNavigateBackToMenu: () -> Unit = {}
 ) {
     var searchQuery by remember { mutableStateOf("") }
     var showTambahDialog by remember { mutableStateOf(false) }
@@ -93,16 +95,29 @@ fun KategoriPengeluaranScreen(
             ) {
                 item {
                     Spacer(modifier = Modifier.height(8.dp))
-                    Text(
-                        text = "Kategori Pengeluaran",
-                        style = MaterialTheme.typography.headlineMedium,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Text(
-                        text = "${kategoriList.size} kategori • Usaha #$usahaId",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        IconButton(onClick = onNavigateBackToMenu) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = "Kembali ke Menu"
+                            )
+                        }
+                        Column {
+                            Text(
+                                text = "Kategori Pengeluaran",
+                                style = MaterialTheme.typography.headlineMedium,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Text(
+                                text = "${kategoriList.size} kategori • Usaha #$usahaId",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
                 }
 
                 item {
@@ -251,6 +266,8 @@ private fun defaultKategoriPengeluaran(usahaId: Long): List<KategoriPengeluaran>
 @Composable
 private fun KategoriPengeluaranPreview() {
     MaterialTheme {
-        KategoriPengeluaranScreen()
+        KategoriPengeluaranScreen(
+            onNavigateBackToMenu = {}
+        )
     }
 }

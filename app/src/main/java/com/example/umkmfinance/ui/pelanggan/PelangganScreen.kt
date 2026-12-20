@@ -21,6 +21,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.Clear
@@ -67,7 +68,8 @@ import java.util.Locale
 fun PelangganScreen(
     viewModel: PelangganViewModel,
     onPelangganClick: (Pelanggan) -> Unit,
-    onTambahPelangganClick: () -> Unit = {}
+    onTambahPelangganClick: () -> Unit = {},
+    onNavigateBackToMenu: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
@@ -80,7 +82,8 @@ fun PelangganScreen(
         errorMessage = uiState.errorMessage,
         pelangganList = uiState.data,
         onPelangganClick = onPelangganClick,
-        onTambahPelangganClick = onTambahPelangganClick
+        onTambahPelangganClick = onTambahPelangganClick,
+        onNavigateBackToMenu = onNavigateBackToMenu
     )
 }
 
@@ -91,7 +94,8 @@ fun PelangganContent(
     errorMessage: String?,
     pelangganList: List<Pelanggan>,
     onPelangganClick: (Pelanggan) -> Unit,
-    onTambahPelangganClick: () -> Unit = {}
+    onTambahPelangganClick: () -> Unit = {},
+    onNavigateBackToMenu: () -> Unit = {}
 ) {
     val context = LocalContext.current
     var searchQuery by remember { mutableStateOf("") }
@@ -164,11 +168,22 @@ fun PelangganContent(
                     ) {
                         item {
                             Spacer(modifier = Modifier.height(8.dp))
-                            Text(
-                                text = "Buku Pelanggan",
-                                style = MaterialTheme.typography.headlineMedium,
-                                fontWeight = FontWeight.Bold
-                            )
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                IconButton(onClick = onNavigateBackToMenu) {
+                                    Icon(
+                                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                        contentDescription = "Kembali ke Menu"
+                                    )
+                                }
+                                Text(
+                                    text = "Buku Pelanggan",
+                                    style = MaterialTheme.typography.headlineMedium,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
                         }
 
                         // RINGKASAN PIUTANG & TOTAL PELANGGAN
@@ -590,7 +605,8 @@ private fun PelangganScreenPreview() {
             errorMessage = null,
             pelangganList = dummyPelanggan,
             onPelangganClick = {},
-            onTambahPelangganClick = {}
+            onTambahPelangganClick = {},
+            onNavigateBackToMenu = {}
         )
     }
 }

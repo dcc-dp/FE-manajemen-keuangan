@@ -17,7 +17,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Payments
 import androidx.compose.material.icons.filled.Person
@@ -27,7 +27,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -60,7 +59,8 @@ import java.util.Locale
 fun PenjualanScreen(
     viewModel: PenjualanViewModel,
     onPenjualanClick: (Penjualan) -> Unit,
-    onTambahPenjualanClick: () -> Unit = {}
+    onTambahPenjualanClick: () -> Unit = {},
+    onNavigateBackToMenu: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
@@ -73,7 +73,8 @@ fun PenjualanScreen(
         errorMessage = uiState.errorMessage,
         penjualanList = uiState.data,
         onPenjualanClick = onPenjualanClick,
-        onTambahPenjualanClick = onTambahPenjualanClick
+        onTambahPenjualanClick = onTambahPenjualanClick,
+        onNavigateBackToMenu = onNavigateBackToMenu
     )
 }
 
@@ -83,7 +84,8 @@ fun PenjualanContent(
     errorMessage: String?,
     penjualanList: List<Penjualan>,
     onPenjualanClick: (Penjualan) -> Unit,
-    onTambahPenjualanClick: () -> Unit = {}
+    onTambahPenjualanClick: () -> Unit = {},
+    onNavigateBackToMenu: () -> Unit = {}
 ) {
     var searchQuery by remember { mutableStateOf("") }
     var selectedStatus by remember { mutableStateOf("SEMUA") }
@@ -152,15 +154,25 @@ fun PenjualanContent(
                             .fillMaxSize()
                             .padding(horizontal = 16.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp)
-                    )
-                    {
+                    ) {
                         item {
                             Spacer(modifier = Modifier.height(8.dp))
-                            Text(
-                                text = "Transaksi Penjualan",
-                                style = MaterialTheme.typography.headlineMedium,
-                                fontWeight = FontWeight.Bold
-                            )
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                IconButton(onClick = onNavigateBackToMenu) {
+                                    Icon(
+                                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                        contentDescription = "Kembali ke Menu"
+                                    )
+                                }
+                                Text(
+                                    text = "Transaksi Penjualan",
+                                    style = MaterialTheme.typography.headlineMedium,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
                         }
 
                         // KARTU RINGKASAN PENJUALAN
@@ -529,7 +541,8 @@ private fun PenjualanScreenPreview() {
             isLoading = false,
             errorMessage = null,
             penjualanList = dummyList,
-            onPenjualanClick = {}
+            onPenjualanClick = {},
+            onNavigateBackToMenu = {}
         )
     }
 }

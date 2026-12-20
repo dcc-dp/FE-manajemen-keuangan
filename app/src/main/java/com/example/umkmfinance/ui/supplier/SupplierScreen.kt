@@ -19,6 +19,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.Clear
@@ -64,7 +65,8 @@ import java.util.Locale
 fun SupplierScreen(
     viewModel: SupplierViewModel,
     onSupplierClick: (Supplier) -> Unit,
-    onTambahSupplierClick: () -> Unit = {}
+    onTambahSupplierClick: () -> Unit = {},
+    onNavigateBackToMenu: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
@@ -77,7 +79,8 @@ fun SupplierScreen(
         errorMessage = uiState.errorMessage,
         supplierList = uiState.data,
         onSupplierClick = onSupplierClick,
-        onTambahSupplierClick = onTambahSupplierClick
+        onTambahSupplierClick = onTambahSupplierClick,
+        onNavigateBackToMenu = onNavigateBackToMenu
     )
 }
 
@@ -87,7 +90,8 @@ fun SupplierContent(
     errorMessage: String?,
     supplierList: List<Supplier>,
     onSupplierClick: (Supplier) -> Unit,
-    onTambahSupplierClick: () -> Unit = {}
+    onTambahSupplierClick: () -> Unit = {},
+    onNavigateBackToMenu: () -> Unit = {}
 ) {
     val context = LocalContext.current
     var searchQuery by remember { mutableStateOf("") }
@@ -148,11 +152,22 @@ fun SupplierContent(
                     ) {
                         item {
                             Spacer(modifier = Modifier.height(8.dp))
-                            Text(
-                                text = "Supplier & Pemasok",
-                                style = MaterialTheme.typography.headlineMedium,
-                                fontWeight = FontWeight.Bold
-                            )
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                IconButton(onClick = onNavigateBackToMenu) {
+                                    Icon(
+                                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                        contentDescription = "Kembali ke Menu"
+                                    )
+                                }
+                                Text(
+                                    text = "Supplier",
+                                    style = MaterialTheme.typography.headlineMedium,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
                         }
 
                         // RINGKASAN HUTANG KE SUPPLIER
@@ -439,7 +454,8 @@ private fun SupplierScreenPreview() {
             isLoading = false,
             errorMessage = null,
             supplierList = dummy,
-            onSupplierClick = {}
+            onSupplierClick = {},
+            onNavigateBackToMenu = {}
         )
     }
 }

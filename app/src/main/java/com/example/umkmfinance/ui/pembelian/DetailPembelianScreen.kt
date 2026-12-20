@@ -12,9 +12,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -45,7 +49,8 @@ data class DetailPembelianData(
 fun DetailPembelianScreen(
     pembelianId: Long,
     viewModel: PembelianViewModel,
-    detailItems: List<DetailPembelianData> = emptyList()
+    detailItems: List<DetailPembelianData> = emptyList(),
+    onNavigateBack: () -> Unit = {}
 ) {
     val uiState by viewModel.detailUiState.collectAsState()
 
@@ -87,7 +92,8 @@ fun DetailPembelianScreen(
                     metodePembayaran = pembelianItem.metode_pembayaran ?: "-",
                     total = pembelianItem.total.toDouble(),
                     catatan = pembelianItem.catatan ?: "-",
-                    items = detailItems
+                    items = detailItems,
+                    onNavigateBack = onNavigateBack
                 )
             }
         }
@@ -103,7 +109,8 @@ private fun DetailPembelianView(
     metodePembayaran: String,
     total: Double,
     catatan: String,
-    items: List<DetailPembelianData>
+    items: List<DetailPembelianData>,
+    onNavigateBack: () -> Unit = {}
 ) {
     Column(
         modifier = Modifier
@@ -112,11 +119,22 @@ private fun DetailPembelianView(
             .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        Text(
-            text = "Detail Pembelian",
-            style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.Bold
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            IconButton(onClick = onNavigateBack) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                    contentDescription = "Kembali ke Pembelian"
+                )
+            }
+            Text(
+                text = "Detail Pembelian",
+                style = MaterialTheme.typography.headlineMedium,
+                fontWeight = FontWeight.Bold
+            )
+        }
 
         Card(
             modifier = Modifier.fillMaxWidth(),

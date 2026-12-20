@@ -128,6 +128,11 @@ fun MainScreen(
                     viewModel = penjualanViewModel,
                     onPenjualanClick = { penjualan ->
                         navController.navigate("detail_penjualan/${penjualan.id}")
+                    },
+                    onNavigateBackToMenu = {
+                        navController.navigate("menu") {
+                            launchSingleTop = true
+                        }
                     }
                 )
             }
@@ -289,6 +294,11 @@ fun MainScreen(
                     },
                     onTambahPelangganClick = {
                         navController.navigate("tambah_pelanggan")
+                    },
+                    onNavigateBackToMenu = {
+                        navController.navigate("menu") {
+                            launchSingleTop = true
+                        }
                     }
                 )
             }
@@ -372,6 +382,11 @@ fun MainScreen(
                     },
                     onTambahSupplierClick = {
                         navController.navigate("tambah_supplier")
+                    },
+                    onNavigateBackToMenu = {
+                        navController.navigate("menu") {
+                            launchSingleTop = true
+                        }
                     }
                 )
             }
@@ -512,6 +527,11 @@ fun MainScreen(
                     },
                     onSimpanKategori = { nama ->
                         kategoriPengeluaranViewModel.tambahKategoriPengeluaran(usahaId, nama)
+                    },
+                    onNavigateBackToMenu = {
+                        navController.navigate("menu") {
+                            launchSingleTop = true
+                        }
                     }
                 )
             }
@@ -558,6 +578,11 @@ fun MainScreen(
                     viewModel = piutangViewModel,
                     onPiutangClick = { piutang ->
                         navController.navigate("detail_piutang/${piutang.id}")
+                    },
+                    onNavigateBackToMenu = {
+                        navController.navigate("menu") {
+                            launchSingleTop = true
+                        }
                     }
                 )
             }
@@ -572,7 +597,10 @@ fun MainScreen(
                 if (piutangId != null) {
                     DetailPiutangScreen(
                         piutangId = piutangId,
-                        viewModel = piutangViewModel
+                        viewModel = piutangViewModel,
+                        onNavigateBack = {
+                            navController.popBackStack()
+                        }
                     )
                 } else {
                     Text(text = "ID piutang tidak valid")
@@ -592,6 +620,11 @@ fun MainScreen(
                     viewModel = hutangViewModel,
                     onHutangClick = { hutang ->
                         navController.navigate("detail_hutang/${hutang.id}")
+                    },
+                    onNavigateBackToMenu = {
+                        navController.navigate("menu") {
+                            launchSingleTop = true
+                        }
                     }
                 )
             }
@@ -606,7 +639,10 @@ fun MainScreen(
                 if (hutangId != null) {
                     DetailHutangScreen(
                         hutangId = hutangId,
-                        viewModel = hutangViewModel
+                        viewModel = hutangViewModel,
+                        onNavigateBack = {
+                            navController.popBackStack()
+                        }
                     )
                 } else {
                     Text(text = "ID hutang tidak valid")
@@ -626,7 +662,12 @@ fun MainScreen(
                 RekeningScreen(
                     viewModel = rekeningViewModel,
                     usahaId = usahaId,
-                    onRekeningClick = {}
+                    onRekeningClick = {},
+                    onNavigateBackToMenu = {
+                        navController.navigate("menu") {
+                            launchSingleTop = true
+                        }
+                    }
                 )
             }
         }
